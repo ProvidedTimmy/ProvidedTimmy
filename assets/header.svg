@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Hi, I'm Tim</title>
+  <desc id="d">I make things sometimes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.6" stop-color="#161129"/>
+      <stop offset="1" stop-color="#2a1140"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff66aa"/>
+      <stop offset="1" stop-color="#8f7bff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff66aa" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff66aa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="300" rx="20"/></clipPath>
+    <clipPath id="type">
+      <rect x="98" y="196" width="312" height="36">
+        <animate attributeName="width" dur="8s" repeatCount="indefinite" calcMode="discrete"
+          values="0;13;26;39;52;65;78;91;104;117;130;143;156;169;182;195;208;221;234;247;260;273;286;299;312;0"
+          keyTimes="0;.0125;.025;.0375;.05;.0625;.075;.0875;.1;.1125;.125;.1375;.15;.1625;.175;.1875;.2;.2125;.225;.2375;.25;.2625;.275;.2875;.3;.95"/>
+      </rect>
+    </clipPath>
+    <style>
+      .sans { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace; }
+      .ring { fill: none; stroke-width: 3; transform-box: fill-box; transform-origin: center; opacity: 0; animation: approach 3.6s linear infinite; }
+      .r2 { animation-delay: 1.2s; }
+      .r3 { animation-delay: 2.4s; }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes approach {
+        0% { transform: scale(2.6); opacity: 0; }
+        15% { opacity: 0.9; }
+        90% { transform: scale(1); opacity: 0.9; }
+        100% { transform: scale(1); opacity: 0; }
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes float { 50% { transform: translateY(-8px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .ring, .cursor, .float { animation: none; }
+        .ring { opacity: 0.5; transform: scale(1.5); }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#dots)"/>
+    <circle cx="960" cy="150" r="260" fill="url(#glow)"/>
+
+    <!-- slider path joining the three circles -->
+    <path d="M820 205 Q 900 60 985 150 T 1120 95" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="58" stroke-linecap="round"/>
+    <path d="M820 205 Q 900 60 985 150 T 1120 95" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+
+    <g class="float">
+      <circle class="ring" cx="820" cy="205" r="30" stroke="#ff66aa"/>
+      <circle cx="820" cy="205" r="26" fill="#ff66aa" stroke="#ffffff" stroke-width="3"/>
+      <text class="sans" x="820" y="213" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">1</text>
+    </g>
+    <g class="float" style="animation-delay:-2s">
+      <circle class="ring r2" cx="985" cy="150" r="30" stroke="#b06bff"/>
+      <circle cx="985" cy="150" r="26" fill="#b06bff" stroke="#ffffff" stroke-width="3"/>
+      <text class="sans" x="985" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">2</text>
+    </g>
+    <g class="float" style="animation-delay:-4s">
+      <circle class="ring r3" cx="1120" cy="95" r="30" stroke="#8f7bff"/>
+      <circle cx="1120" cy="95" r="26" fill="#8f7bff" stroke="#ffffff" stroke-width="3"/>
+      <text class="sans" x="1120" y="103" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">3</text>
+    </g>
+
+    <text class="mono" x="72" y="92" font-size="18" fill="#8b949e">~/ProvidedTimmy</text>
+    <text class="sans" x="70" y="168" font-size="68" font-weight="800" fill="#ffffff">Hi, I'm <tspan fill="url(#accent)">Tim</tspan></text>
+
+    <text class="mono" x="72" y="222" font-size="22" font-weight="700" fill="#ff66aa">&gt;</text>
+    <text class="mono" x="98" y="222" font-size="22" fill="#c9d1d9" textLength="312" lengthAdjust="spacingAndGlyphs" clip-path="url(#type)">I make things sometimes.</text>
+    <rect class="cursor" x="414" y="203" width="11" height="24" fill="#ff66aa">
+      <animate attributeName="x" dur="8s" repeatCount="indefinite" calcMode="discrete"
+        values="102;115;128;141;154;167;180;193;206;219;232;245;258;271;284;297;310;323;336;349;362;375;388;401;414;102"
+        keyTimes="0;.0125;.025;.0375;.05;.0625;.075;.0875;.1;.1125;.125;.1375;.15;.1625;.175;.1875;.2;.2125;.225;.2375;.25;.2625;.275;.2875;.3;.95"/>
+    </rect>
+
+    <rect x="0.5" y="0.5" width="1199" height="299" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  </g>
+</svg>
